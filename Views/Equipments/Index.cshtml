@@ -1,0 +1,112 @@
+@model IEnumerable<InventoryMvcApp.Models.Equipment>
+
+@{
+    ViewData["Title"] = "Equipments";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Equipments</h3>
+        <a asp-action="Create" class="btn btn-primary">Add equipment</a>
+    </div>
+
+    <div class="card hero border-0 rounded-4 mb-3">
+        <div class="card-body">
+            <h5 class="card-title">Find equipment</h5>
+            <form asp-action="Index" method="get" class="row g-2">
+                <div class="col-md-5">
+                    <input type="text" name="searchString" value="@ViewBag.SearchString" class="form-control" placeholder="Search by item name or asset tag" />
+                </div>
+                <div class="col-md-4">
+                    <select name="categoryId" asp-items="ViewBag.Categories" class="form-select">
+                        <option value="">All categories</option>
+                    </select>
+                </div>
+                <div class="col-md-3 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">Search</button>
+                    <a asp-action="Index" class="btn btn-outline-light">Reset</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body">
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Asset tag</th>
+                                <th>Item</th>
+                                <th>Brand</th>
+                                <th>Category</th>
+                                <th class="text-end">Unit cost</th>
+                                <th>Stock</th>
+                                <th>Acquired</th>
+                                <th>Status</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var equipment in Model)
+                            {
+                                var percent = equipment.AvailableStock == 0 ? 100 : equipment.AvailableStock * 100 / equipment.TotalQuantity;
+                                var barClass = equipment.AvailableStock == 0 ? "bg-danger" : (percent > 50 ? "bg-success" : "bg-warning");
+                                <tr>
+                                    <td class="font-monospace">@equipment.AssetTag</td>
+                                    <td>@equipment.ItemName</td>
+                                    <td>@equipment.Brand</td>
+                                    <td>@equipment.Category?.Name</td>
+                                    <td class="text-end">₱@equipment.UnitCost.ToString("N2")</td>
+                                    <td>
+                                        <div>@equipment.AvailableStock / @equipment.TotalQuantity</div>
+                                        <div class="progress" style="height: 6px;">
+                                            <div class="progress-bar @barClass" style="width: @(percent)%;"></div>
+                                        </div>
+                                    </td>
+                                    <td>@equipment.DateAcquired.ToString("yyyy-MM-dd")</td>
+                                    <td>
+                                        @if (!equipment.IsOperational)
+                                        {
+                                            <span class="badge text-bg-danger">Under repair</span>
+                                        }
+                                        else if (equipment.AvailableStock == 0)
+                                        {
+                                            <span class="badge text-bg-secondary">Out of stock</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge text-bg-success">Operational</span>
+                                        }
+                                    </td>
+                                    <td class="text-nowrap">
+                                        @if (equipment.IsOperational && equipment.AvailableStock > 0)
+                                        {
+                                            <a asp-controller="BorrowRecords" asp-action="Create" asp-route-equipmentId="@equipment.Id" class="btn btn-primary btn-sm">Borrow</a>
+                                        }
+                                        else
+                                        {
+                                            <span class="btn btn-primary btn-sm disabled">Borrow</span>
+                                        }
+                                        <a asp-action="Edit" asp-route-id="@equipment.Id" class="btn btn-outline-primary btn-sm">Edit</a>
+                                        <a asp-action="Delete" asp-route-id="@equipment.Id" class="btn btn-outline-danger btn-sm">Delete</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else if (!string.IsNullOrWhiteSpace(ViewBag.SearchString as string) || ViewBag.CategoryId != null)
+            {
+                <p class="mb-0">No equipment matches your search. Reset the filters.</p>
+            }
+            else
+            {
+                <p class="mb-0">No equipment yet. Add equipment to get started.</p>
+            }
+        </div>
+    </div>
+</div>

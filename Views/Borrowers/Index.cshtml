@@ -1,0 +1,48 @@
+@model IEnumerable<InventoryMvcApp.Models.Borrower>
+
+@{
+    ViewData["Title"] = "Borrowers";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Borrowers</h3>
+        <a asp-action="Create" class="btn btn-primary">Add borrower</a>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body">
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Full name</th>
+                                <th>ID number</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var borrower in Model)
+                            {
+                                <tr>
+                                    <td><a asp-action="Details" asp-route-id="@borrower.Id">@borrower.FullName</a></td>
+                                    <td>@borrower.IdNumber</td>
+                                    <td class="text-nowrap">
+                                        <a asp-action="Edit" asp-route-id="@borrower.Id" class="btn btn-outline-primary btn-sm">Edit</a>
+                                        <a asp-action="Delete" asp-route-id="@borrower.Id" class="btn btn-outline-danger btn-sm">Delete</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="mb-0">No borrowers yet. Add a borrower to get started.</p>
+            }
+        </div>
+    </div>
+</div>
