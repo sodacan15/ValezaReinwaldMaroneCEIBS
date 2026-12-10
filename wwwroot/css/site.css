@@ -29,3 +29,34 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+/* palette overrides only */
+:root {
+  --bs-primary: #11284D;
+  --bs-primary-rgb: 17, 40, 77;
+  --bs-body-bg: #F4EFDF;
+  --bs-body-color: #101A2C;
+  --bs-link-color: #11284D;
+}
+.btn-primary {
+  --bs-btn-color: #11284D;
+  --bs-btn-bg: #D5B370;
+  --bs-btn-border-color: #D5B370;
+  --bs-btn-hover-color: #11284D;
+  --bs-btn-hover-bg: #C4A05A;
+  --bs-btn-hover-border-color: #C4A05A;
+  --bs-btn-active-color: #11284D;
+  --bs-btn-active-bg: #B98F4A;
+  --bs-btn-active-border-color: #B98F4A;
+}
+.btn-outline-primary {
+  --bs-btn-color: #11284D;
+  --bs-btn-border-color: #11284D;
+  --bs-btn-hover-bg: #11284D;
+  --bs-btn-hover-border-color: #11284D;
+  --bs-btn-hover-color: #F4EFDF;
+  --bs-btn-active-bg: #11284D;
+  --bs-btn-active-color: #F4EFDF;
+}
+.navbar-brand, .navbar .nav-link.active { color: #D5B370 !important; }
+.hero { background: #101A2C; color: #F4EFDF; }
